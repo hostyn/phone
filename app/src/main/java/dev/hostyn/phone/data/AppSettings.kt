@@ -77,6 +77,13 @@ class AppSettings(context: Context) {
         private set
     fun updateDialpadVibration(value: Boolean) { dialpadVibration = value; prefs.edit().putBoolean("dialpad_vibration", value).apply() }
 
+    // --- Calls ---
+
+    /** Reject calls from Spain's commercial numbers (400, see [isCommercialNumber]) before they ring. */
+    var blockCommercialCalls by mutableStateOf(prefs.getBoolean("block_commercial_calls", false))
+        private set
+    fun updateBlockCommercialCalls(value: Boolean) { blockCommercialCalls = value; prefs.edit().putBoolean("block_commercial_calls", value).apply() }
+
     // --- Chat apps ---
 
     /** Chat apps turned off; the rest of the installed ones get a button on contacts. */

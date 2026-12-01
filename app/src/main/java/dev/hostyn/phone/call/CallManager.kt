@@ -13,6 +13,7 @@ import androidx.core.os.BundleCompat
 import dev.hostyn.phone.data.CallerInfo
 import dev.hostyn.phone.data.ContactField
 import dev.hostyn.phone.data.formatPhone
+import dev.hostyn.phone.data.isCommercialNumber
 import dev.hostyn.phone.data.loadContactPhoto
 import dev.hostyn.phone.data.lookupNumber
 import dev.hostyn.phone.data.preferNicknames
@@ -49,6 +50,8 @@ data class CallUi(
     val canReplyWithText: Boolean = false,
     /** Still looking up who is calling (the contact's name and photo aren't known yet). */
     val identifying: Boolean = false,
+    /** From Spain's commercial numbers (400): an advertising call. */
+    val commercial: Boolean = false,
 )
 
 /**
@@ -158,12 +161,15 @@ object CallManager {
             ?: formatted.ifBlank {
                 ctx?.getString(if (d.handlePresentation == TelecomManager.PRESENTATION_RESTRICTED) R.string.private_number else R.string.unknown).orEmpty()
             }
-        val label = when {
+        val commercial = ctx != null && isCommercialNumber(ctx, number)
+        val numberLabel = when {
             info != null -> listOf(ctx?.let { ContactField(number, info.type, info.label).phoneLabel(it) }.orEmpty(), formatted)
                 .filter { it.isNotBlank() }.joinToString(" · ")
             name != formatted && formatted.isNotBlank() -> formatted
             else -> null
         }
+        // The notification shows the label too, so it says it's an advertising call.
+        val label = if (commercial) listOfNotNull(ctx?.getString(R.string.commercial_call), numberLabel).joinToString(" · ") else numberLabel
         val phase = when (call.stateCompat()) {
             Call.STATE_RINGING, Call.STATE_SIMULATED_RINGING -> CallPhase.RINGING
             Call.STATE_SELECT_PHONE_ACCOUNT -> CallPhase.SELECT_ACCOUNT
@@ -200,6 +206,7 @@ object CallManager {
             canMerge = call.conferenceableCalls.isNotEmpty() || d.can(Call.Details.CAPABILITY_MERGE_CONFERENCE),
             canReplyWithText = d.can(Call.Details.CAPABILITY_RESPOND_VIA_TEXT),
             identifying = !entry.lookedUp,
+            commercial = commercial && !conference,
         )
     }
 

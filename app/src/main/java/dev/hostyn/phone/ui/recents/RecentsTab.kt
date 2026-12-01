@@ -297,7 +297,7 @@ private fun RecentCallRow(
 
     val (icon, tint) = callTypeIcon(call.type, colors)
     val time = DateFormat.getTimeFormat(context).format(java.util.Date(call.date))
-    val subtitle = listOfNotNull(call.numberLabel, time).joinToString(" · ")
+    val subtitle = listOfNotNull(if (call.commercial) stringResource(R.string.commercial_short) else null, call.numberLabel, time).joinToString(" · ")
 
     Box(
         modifier

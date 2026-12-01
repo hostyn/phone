@@ -26,6 +26,7 @@ It replaces both the system Contacts and Phone apps: it can be set as the defaul
 - Decline with a quick text reply.
 - Missed call notification with call back and message actions.
 - Long-press 1 to call voicemail.
+- Advertising calls: in Spain, sales calls must come from 400 numbers. Those calls are marked as advertising on the call screen, in notifications, Recents and number details, and can be blocked automatically (contacts still get through). Blocked calls stay in Recents as blocked.
 
 ### Keypad and Recents
 - T9 search: type `4-2` to find "**Ga**rcía", or part of a number.
@@ -81,7 +82,7 @@ To make a signed release, run `scripts/release.sh`. It builds the release, signs
 ## Tech stack
 
 - Kotlin, Jetpack Compose, Material 3, Navigation Compose
-- Android Telecom (`InCallService`, `TelecomManager`), `ContactsContract`, `CallLog`, `BlockedNumberContract`
+- Android Telecom (`InCallService`, `CallScreeningService`, `TelecomManager`), `ContactsContract`, `CallLog`, `BlockedNumberContract`
 - WorkManager for the automatic backup, Storage Access Framework for the backup folder
 - [ez-vcard](https://github.com/mangstadt/ez-vcard) for vCard parsing and writing
 - [Coil](https://coil-kt.github.io/coil/) for contact photos

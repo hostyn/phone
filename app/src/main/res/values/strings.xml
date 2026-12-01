@@ -163,6 +163,12 @@
     <string name="call_outgoing">Outgoing call</string>
     <string name="call_rejected">Declined call</string>
     <string name="call_blocked">Blocked call</string>
+    <!-- Spain's commercial numbers (400) -->
+    <string name="commercial_call">Advertising call</string>
+    <string name="commercial_short">Advertising</string>
+    <string name="commercial_call_body">Companies must make sales calls from 400 numbers. They can\'t be called back.</string>
+    <string name="block_commercial_calls">Block advertising calls</string>
+    <string name="block_commercial_calls_summary">Reject calls from 400 numbers, unless they\'re in your contacts. They show up in Recents as blocked.</string>
     <string name="show_more">Show more</string>
     <string name="show_less">Show less</string>
     <string name="duration_seconds">%1$d s</string>

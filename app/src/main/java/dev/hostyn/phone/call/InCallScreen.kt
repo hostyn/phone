@@ -40,6 +40,7 @@ import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.AddIcCall
 import androidx.compose.material.icons.rounded.Bluetooth
 import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.Campaign
 import androidx.compose.material.icons.rounded.CallEnd
 import androidx.compose.material.icons.rounded.CallMerge
 import androidx.compose.material.icons.rounded.Check
@@ -194,13 +195,18 @@ private fun InCallScreen(call: CallUi, others: List<CallUi>, audio: CallAudioSta
                         modifier = Modifier.padding(top = 8.dp),
                     )
                 } else if (call.label != null) {
-                    Text(
-                        call.label,
-                        style = type.bodyLarge,
-                        color = colors.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(top = 8.dp),
-                    )
+                    Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (call.commercial) {
+                            Icon(Icons.Rounded.Campaign, null, tint = colors.tertiary, modifier = Modifier.size(20.dp))
+                            Spacer(Modifier.width(6.dp))
+                        }
+                        Text(
+                            call.label,
+                            style = type.bodyLarge,
+                            color = if (call.commercial) colors.tertiary else colors.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
                 }
 
                 Spacer(Modifier.weight(1f))

@@ -38,6 +38,8 @@ data class RecentCall(
     val name: String?,
     val photoUri: String?,
     val numberLabel: String?,
+    /** From Spain's commercial numbers (400): an advertising call. */
+    val commercial: Boolean = false,
 ) {
     val missed get() = type == Calls.MISSED_TYPE
 }
@@ -150,6 +152,7 @@ class CallLogRepository(private val context: Context) {
                     name = i?.name,
                     photoUri = i?.photoUri,
                     numberLabel = i?.let { ContactField(r.number, it.type, it.label).phoneLabel(context) },
+                    commercial = isCommercialNumber(context, r.number),
                 )
             }
         }

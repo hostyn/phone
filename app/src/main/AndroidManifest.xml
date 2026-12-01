@@ -127,6 +127,16 @@
             </intent-filter>
         </service>
 
+        <!-- Telecom asks the default phone app's screening service about incoming calls -->
+        <service
+            android:name=".call.ScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
         <receiver
             android:name=".call.CallActionReceiver"
             android:exported="false" />

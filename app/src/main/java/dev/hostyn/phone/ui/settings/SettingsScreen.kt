@@ -44,6 +44,7 @@ import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.Badge
 import androidx.compose.material.icons.rounded.Block
+import androidx.compose.material.icons.rounded.Campaign
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Face
@@ -343,6 +344,13 @@ fun SettingsScreen(
                         onChange = settings::updateDialpadVibration,
                     )
                     if (isDialer) {
+                        toggle(
+                            icon = Icons.Rounded.Campaign,
+                            title = stringResource(R.string.block_commercial_calls),
+                            summary = stringResource(R.string.block_commercial_calls_summary),
+                            checked = settings.blockCommercialCalls,
+                            onChange = settings::updateBlockCommercialCalls,
+                        )
                         setting(
                             icon = Icons.Rounded.Block,
                             title = stringResource(R.string.blocked_numbers),

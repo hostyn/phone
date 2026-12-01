@@ -15,6 +15,7 @@ import dev.hostyn.phone.MainActivity
 import dev.hostyn.phone.R
 import dev.hostyn.phone.data.MissedCall
 import dev.hostyn.phone.data.formatPhone
+import dev.hostyn.phone.data.isCommercialNumber
 import dev.hostyn.phone.data.loadContactPhoto
 import dev.hostyn.phone.data.markMissedCallsRead
 import dev.hostyn.phone.data.newMissedCalls
@@ -87,17 +88,22 @@ object MissedCallNotifier {
         val sameCaller = calls.all { it.number == latest.number }
         if (count == 1 || sameCaller) {
             val name = displayName(context, latest)
+            val commercial = isCommercialNumber(context, latest.number)
             val photo = latest.info?.let { context.contentResolver.loadContactPhoto(it.contactId) }
                 ?: avatarBitmap(context, name, latest.info?.contactId, latest.number)
             builder
                 .setContentTitle(name)
                 .setContentText(
-                    if (count == 1) context.getString(R.string.missed_call)
-                    else context.resources.getQuantityString(R.plurals.missed_calls_count, count, count)
+                    listOfNotNull(
+                        if (commercial) context.getString(R.string.commercial_call) else null,
+                        if (count == 1) context.getString(R.string.missed_call)
+                        else context.resources.getQuantityString(R.plurals.missed_calls_count, count, count),
+                    ).joinToString(" · ")
                 )
                 .setLargeIcon(photo)
                 .addPerson(Person.Builder().setName(name).setIcon(IconCompat.createWithBitmap(photo)).build())
-            if (latest.number.isNotBlank()) {
+            // Commercial (400) numbers only make calls: calling one back doesn't reach anyone.
+            if (latest.number.isNotBlank() && !commercial) {
                 builder.addAction(
                     R.drawable.ic_stat_call,
                     context.getString(R.string.call_back),
@@ -125,7 +131,8 @@ object MissedCallNotifier {
             val style = NotificationCompat.InboxStyle()
             calls.take(6).forEach { c ->
                 val time = android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(c.date))
-                style.addLine("${displayName(context, c)} · $time")
+                val tag = if (isCommercialNumber(context, c.number)) " · " + context.getString(R.string.commercial_short) else ""
+                style.addLine("${displayName(context, c)}$tag · $time")
             }
             builder
                 .setContentTitle(context.resources.getQuantityString(R.plurals.missed_calls_count, count, count))

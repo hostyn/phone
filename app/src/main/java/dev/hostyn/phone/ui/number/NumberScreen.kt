@@ -30,6 +30,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Message
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.Campaign
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.MoreVert
@@ -68,6 +69,7 @@ import dev.hostyn.phone.data.BlockedNumbersRepository
 import dev.hostyn.phone.data.CallLogRepository
 import dev.hostyn.phone.data.formatPhone
 import dev.hostyn.phone.data.isBlocked
+import dev.hostyn.phone.data.isCommercialNumber
 import dev.hostyn.phone.data.lookupNumber
 import dev.hostyn.phone.ui.components.BlockDialog
 import dev.hostyn.phone.ui.components.CallHistoryCard
@@ -212,6 +214,21 @@ fun NumberScreen(
                     })
                     .padding(horizontal = 8.dp, vertical = 4.dp),
             )
+            if (isCommercialNumber(context, number)) {
+                Spacer(Modifier.height(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.Campaign, null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.commercial_call), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.tertiary)
+                }
+                Text(
+                    stringResource(R.string.commercial_call_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 32.dp, vertical = 4.dp),
+                )
+            }
             if (isBlocked) {
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {

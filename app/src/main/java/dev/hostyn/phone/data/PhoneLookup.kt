@@ -117,7 +117,10 @@ internal fun countryIso(context: Context): String = cachedIso ?: run {
 /** Formats a number for display ("600 12 34 56"). Returns it unchanged if it can't be formatted. */
 fun formatPhone(context: Context, number: String): String {
     if (number.isBlank()) return number
-    return PhoneNumberUtils.formatNumber(number, countryIso(context)) ?: number
+    val iso = countryIso(context)
+    // Android's numbering data doesn't know Spain's 400 range yet and leaves those numbers as they are.
+    if (isCommercialNumber(number, iso)) return formatCommercial(number)
+    return PhoneNumberUtils.formatNumber(number, iso) ?: number
 }
 
 fun samePhone(a: String, b: String): Boolean =
